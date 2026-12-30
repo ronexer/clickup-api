@@ -1,0 +1,40 @@
+{
+  "name": "clickup-api",
+  "displayName": "ClickUp API",
+  "version": "0.1.0",
+  "description": "Use the ClickUp public API with your own personal token instead of the ClickUp MCP connector and its 24-hour call limit.",
+  "author": {
+    "name": "ronexer"
+  },
+  "keywords": [
+    "clickup",
+    "tasks",
+    "project-management",
+    "api"
+  ],
+  "mcpServers": {
+    "clickup-api": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "CLICKUP_API_TOKEN": "${user_config.clickup_token}"
+      }
+    }
+  },
+  "network": {
+    "hosts": [
+      "api.clickup.com"
+    ]
+  },
+  "userConfig": {
+    "clickup_token": {
+      "type": "string",
+      "title": "ClickUp personal API token",
+      "description": "Create it in ClickUp: Settings > Apps > API Token. Starts with pk_. Leave empty only if it is already saved in ~/.config/clickup/token.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

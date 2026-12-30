@@ -1,0 +1,12 @@
+{
+  "name": "ronexer",
+  "owner": { "name": "ronexer" },
+  "description": "ClickUp public API plugin for Claude Code",
+  "plugins": [
+    {
+      "name": "clickup-api",
+      "source": "./",
+      "description": "Use the ClickUp public API with your own personal token."
+    }
+  ]
+}
